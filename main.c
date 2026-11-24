@@ -9,13 +9,13 @@
 
 // declare all used functions
 // EMSCRIPTEN_KEEPALIVE -- force all function names to be persistant across compiling
-EMSCRIPTEN_KEEPALIVE char* getAnswer();
-EMSCRIPTEN_KEEPALIVE char getGuess();
-EMSCRIPTEN_KEEPALIVE int checkAnswer(char, char[], int);
-EMSCRIPTEN_KEEPALIVE int answerRevealed();
-EMSCRIPTEN_KEEPALIVE int noMoreGuesses();
-EMSCRIPTEN_KEEPALIVE void win();
-EMSCRIPTEN_KEEPALIVE void lose();
+EMSCRIPTEN_KEEPALIVE char* getAnswer(); // unused
+EMSCRIPTEN_KEEPALIVE char getGuess(); // unused
+EMSCRIPTEN_KEEPALIVE int checkAnswer(char, char[], int); // main function
+EMSCRIPTEN_KEEPALIVE int answerRevealed(); // unused
+EMSCRIPTEN_KEEPALIVE int noMoreGuesses(); // unused
+EMSCRIPTEN_KEEPALIVE void win(); // unused
+EMSCRIPTEN_KEEPALIVE void lose(); // unused
 
 
 EMSCRIPTEN_KEEPALIVE
@@ -26,6 +26,8 @@ int debugTest(){
 
 
 // main
+// back to "this isn't currently used"
+/* 
 int main(){
 
     int playing = true;
@@ -62,7 +64,7 @@ int main(){
         /* IF guess IN answer, reveal letters
          * ELSE, increment body hanged
          * FINALLY, cross out/list guessed letters
-         */
+         /
 
         // if all letters in answer revealed, player wins
         if (answerRevealed()){
@@ -77,9 +79,7 @@ int main(){
 
     return 0;
 } 
-
-
-// NOTE:  LATER FUNCTIONS MUST BE DECLARED AS THEY WERE USED IN MAIN
+*/
 
 // TODO -- implement later
 /*
