@@ -47,7 +47,7 @@ int main(){
     }
 
     while (playing == true){
-
+        playing = false; // figure out how to not continually loop while still looking for guesses later
 
         // get input
         char guess = getGuess();
