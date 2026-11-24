@@ -48,7 +48,7 @@
                 <div>A N S W E R S</div>
             </div>
             <form class="guess-form">
-                <input class="guess-textbox" type="text" id="guess-textbox" maxlength="1" oninput="this.value = this.value.toUpperCase()" name="guess-textbox" placeholder="Enter a letter"><br><br>
+                <input class="guess-textbox" type="text" id="guess-textbox" maxlength="1" oninput="this.value = this.value.replace(/[^a-zA-Z]/g, '').toUpperCase()" name="guess-textbox" placeholder="Enter a letter"><br><br>
                 <input class="guess-submit" type="submit" value="Submit">
             </form>
         </div>
@@ -75,9 +75,35 @@
             const inputBox = document.getElementById("guess-textbox");
             const guessedLetter = inputBox.value;
 
+            console.log(guessedLetter);
             // 3. Run wasm (passing the letter eventually)
             run_wasm();
         });
+
+        // Loop to cycle through the answer and add underlines to the letters, not the spaces
+        // Default answer for now, change to an array of random answers later
+        const AnswerElement = document.querySelector(".word-answer");
+        const word = "ANSWER!";
+        var AnswerResult = "";
+
+        // Evantually use, or maybe somehing else, well see later
+        //const answerArray = ["apple", "banana", "cherry", "date"];
+        //const randomAnswer = answerArray[Math.floor(Math.random() * answerArray.length)];
+
+        for (var i = 0; i < word.length; i++) {
+
+            // Assign styles to the letters
+            AnswerResult += `<span style="display: inline-flex; justify-content: center; width: 1.7ch; border-bottom: 2px solid black;">${word[i]}</span>`;
+
+            // Add the space beween letters
+            if (i < word.length - 1) {
+                AnswerResult += " ";
+            }
+        }
+        
+        // Show result on the page
+        AnswerElement.innerHTML = AnswerResult;
+
     </script>
 
 </body>

@@ -195,13 +195,15 @@ body {
 
 .word-answer{
     display: flex;
-    justify-content: space-evenly;
+    justify-content: center;
+    column-gap: 15px;
     align-items: center;
     flex-direction: row;
     width: 100%;
     height: 50%;
     font-size: 24px;
-    text-decoration: underline;
+    user-select: none;
+    color: transparent;
 }
 
 .guess-form {
