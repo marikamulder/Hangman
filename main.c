@@ -113,15 +113,20 @@ int checkAnswer(char guess, char answer[], int answerLength){
     for (int i = 0; i < answerLength; i++){
         if (guess == answer[i]){
             correctGuess = true; // found in answer
-            //revealLetters()  -- GUI for the answer needs to be implemented beforehand 
+            // TODO:    call a function to reveal the letter in this for loop 
+            //          instead of returning after the first letter
+
+            return i; // found in position i
         }
     }
 
     if (correctGuess == false){ // not found in answer
+        return -1; // not found
         // incrementHangman() -- GUI for the hangman needs to be implemented beforehand
     }
-
-    return correctGuess;
+    
+    else return 0; // this should never be called
+    // return correctGuess;
 }
 
 int answerRevealed(){
