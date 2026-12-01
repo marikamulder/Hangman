@@ -75,20 +75,24 @@
             const inputBox = document.getElementById("guess-textbox");
             const guessedLetter = inputBox.value;
 
-            console.log(guessedLetter);
-            // 3. Run wasm (passing the letter eventually)
+            // 3 Remove letter from possible guesses
+            const letterClass = document.querySelector(".entered-" + guessedLetter.toLowerCase())
+            letterClass.style.color = "transparent";
+
+            console.log(".entered-" + guessedLetter.toLowerCase());
+            // 4. Run wasm (passing the letter eventually)
             run_wasm();
         });
 
         // Loop to cycle through the answer and add underlines to the letters, not the spaces
         // Default answer for now, change to an array of random answers later
         const AnswerElement = document.querySelector(".word-answer");
-        const word = "ANSWER!";
+        const word = "ANSWER";
         var AnswerResult = "";
 
         // Evantually use, or maybe somehing else, well see later
         //const answerArray = ["apple", "banana", "cherry", "date"];
-        //const randomAnswer = answerArray[Math.floor(Math.random() * answerArray.length)];
+        //const word = answerArray[Math.floor(Math.random() * answerArray.length)];
 
         for (var i = 0; i < word.length; i++) {
 

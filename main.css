@@ -141,7 +141,7 @@ body {
         linear-gradient(90deg, black, black),
         linear-gradient( -55deg, transparent 45%, rgb(0, 0, 0) 45% 55%, transparent 45%),
         linear-gradient( 55deg, transparent 45%, rgb(0, 0, 0) 45% 55%, transparent 45%),
-        linear-gradient( -45deg, transparent 50%, rgb(0, 0, 0) 50% 55%, transparent 45%);
+        linear-gradient( -55deg, transparent 45%, rgb(0, 0, 0) 45% 55%, transparent 45%);
     background-size: 7px 300px, 100px 7px, 160px 7px, 6px 30px, 110px 110px, 65px 65px, 7px 80px, 40px 50px, 40px 50px, 40px 50px;
     background-position: 15% 68%, 5% 100%, 70% 0%, 83.5% 3%, 35% -30%, 98% 12%, 83.5% 47%, 80% 45%, 100% 45%, 80% 80%;
 }
