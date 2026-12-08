@@ -57,16 +57,33 @@
 
 
     <script>
+
+        // Streaming the wasm file
+        var exports;
+        WebAssembly.instantiateStreaming(
+            fetch("main.wasm"), {}
+        ).then(results => exports = results.instance.exports);
+
         function run_wasm() {
-            var result = Module.ccall(
+
+            // CCALL FUNCTION
+            /*var result = Module.ccall(
                 "debugTest",
                 "number",
                 null,
                 null
             );
-            console.log(result);
+            
+            console.log(result);*/
+
+            // STREAMING FUNCTION
+            var testnum = exports.debugTest();
+
+            console.log(testnum);
+    
         }
 
+        // Submit button functions
         document.querySelector(".guess-form").addEventListener("submit", function(event) {
             // 1. Stop the browser from reloading the page
             event.preventDefault();
@@ -75,13 +92,20 @@
             const inputBox = document.getElementById("guess-textbox");
             const guessedLetter = inputBox.value;
 
-            // 3 Remove letter from possible guesses
+            // 3. if no input do nothing
+            if (guessedLetter == '') {
+                return;
+            } else {
+
+            // 4 Remove letter from possible guesses
             const letterClass = document.querySelector(".entered-" + guessedLetter.toLowerCase())
             letterClass.style.color = "transparent";
 
             console.log(".entered-" + guessedLetter.toLowerCase());
-            // 4. Run wasm (passing the letter eventually)
+            // 5. Run wasm (passing the letter eventually)
             run_wasm();
+
+            }
         });
 
         // Loop to cycle through the answer and add underlines to the letters, not the spaces
