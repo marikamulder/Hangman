@@ -65,13 +65,13 @@
         var AnswerResult = "";
 
         // Evantually use, or maybe somehing else, well see later
-        //const answerArray = ["Jazz", "Telescope", "Rhythm", "Firefly", "Microphone", "Vampire", "Elephant", "Sphinx", "Accordion", "Pixel", "Flamingo", "Compass", "Jackhammer", "Nymph", "Broccoli", "Jukebox", "Quartz", "Kayak", "Globe", "Zephyr", "Subway", "Jigsaw", "Dinosaur", "Topaz", "Fishhook", "Bandwagon", "Volcano", "Oxygen", "Anchor", "Beekeeper", "Queen", "Fixed", "Quarterback", "Glove", "Pineapple", "Cactus", "Wave", "Waltz", "Thumb", "Bagpipes", "Pendulum", "Mollycoddle", "Balloon", "Player", "Quiz", "Shadow", "Turkey"];
+        //const answerArray = ["JAZZ", "TELESCOPE", "RHYTHM", "FIREFLY", "MICROPHONE", "VAMPIRE", "ELEPHANT", "SPHINX", "ACCORDION", "PIXEL", "FLAMINGO", "COMPASS", "JACKHAMMER", "NYMPH", "BROCCOLI", "JUKEBOX", "QUARTZ", "KAYAK", "GLOBE", "ZEPHYR", "SUBWAY", "JIGSAW", "DINOSAUR", "TOPAZ", "FISHHOOK", "BANDWAGON", "VOLCANO", "OXYGEN", "ANCHOR", "BEEKEEPER", "QUEEN", "FIXED", "QUARTERBACK", "GLOVE", "PINEAPPLE", "CACTUS", "WAVE", "WALTZ", "THUMB", "BAGPIPES", "PENDULUM", "MOLLYCODDLE", "BALLOON", "PLAYER", "QUIZ", "SHADOW", "TURKEY"];
         //const word = answerArray[Math.floor(Math.random() * answerArray.length)];
 
         for (var i = 0; i < word.length; i++) {
 
             // Assign styles to the letters
-            AnswerResult += `<span style="display: inline-flex; justify-content: center; width: 1.7ch; border-bottom: 2px solid black;">${word[i]}</span>`;
+            AnswerResult += `<span class="letter-box-${i}" style="display: inline-flex; justify-content: center; width: 1.7ch; border-bottom: 2px solid black;">${word[i]}</span>`;
 
             // Add the space beween letters
             if (i < word.length - 1) {
@@ -87,12 +87,12 @@
         WebAssembly.instantiateStreaming(
             fetch("main.wasm"), {
                 env: {
-                    run_wasm: run_wasm
+                    wasmCheckAnswer: wasmCheckAnswer
                 }
             }
         ).then(results => exports = results.instance.exports);
 
-        function run_wasm(guessedLetter) {
+        function wasmCheckAnswer(guessedLetter) {
 
             // CCALL FUNCTION
             /*var result = Module.ccall(
@@ -117,6 +117,13 @@
     
         }
 
+        // Reveal letter if guessed correctly
+        function revealLetter(letterPosition) {
+
+            const revealElement = document.querySelector(".letter-box-" + letterPosition);
+            revealElement.style.color = "black";
+        }
+
         // Submit button functions
         document.querySelector(".guess-form").addEventListener("submit", function(event) {
             // 1. Stop the browser from reloading the page
@@ -137,7 +144,7 @@
 
             console.log(".entered-" + guessedLetter.toLowerCase());
             // 5. Run wasm (passing the letter eventually)
-            run_wasm(guessedLetter);
+            wasmCheckAnswer(guessedLetter);
 
             }
         });
