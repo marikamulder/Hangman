@@ -101,14 +101,17 @@
                 null,
                 null
             );
-            
             console.log(result);*/
 
             // STREAMING FUNCTION
             const asciiWord = Array.from(word, char => char.charCodeAt(0));
             const asciiLetter = guessedLetter.charCodeAt(0);
 
-            var testnum = exports.checkAnswer(asciiLetter, asciiWord, word.length);
+            const wasmMemory = new Uint8Array(exports.memory.buffer);
+            const wordPtr = 0; 
+            wasmMemory.set(asciiWord, wordPtr);
+
+            var testnum = exports.checkAnswer(asciiLetter, wordPtr, word.length);
 
             console.log(testnum);
     
