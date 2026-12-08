@@ -57,14 +57,42 @@
 
 
     <script>
+        
+        // Loop to cycle through the answer and add underlines to the letters, not the spaces
+        // Default answer for now, change to an array of random answers later
+        const AnswerElement = document.querySelector(".word-answer");
+        const word = "ANSWER";
+        var AnswerResult = "";
+
+        // Evantually use, or maybe somehing else, well see later
+        //const answerArray = ["Jazz", "Telescope", "Rhythm", "Firefly", "Microphone", "Vampire", "Elephant", "Sphinx", "Accordion", "Pixel", "Flamingo", "Compass", "Jackhammer", "Nymph", "Broccoli", "Jukebox", "Quartz", "Kayak", "Globe", "Zephyr", "Subway", "Jigsaw", "Dinosaur", "Topaz", "Fishhook", "Bandwagon", "Volcano", "Oxygen", "Anchor", "Beekeeper", "Queen", "Fixed", "Quarterback", "Glove", "Pineapple", "Cactus", "Wave", "Waltz", "Thumb", "Bagpipes", "Pendulum", "Mollycoddle", "Balloon", "Player", "Quiz", "Shadow", "Turkey"];
+        //const word = answerArray[Math.floor(Math.random() * answerArray.length)];
+
+        for (var i = 0; i < word.length; i++) {
+
+            // Assign styles to the letters
+            AnswerResult += `<span style="display: inline-flex; justify-content: center; width: 1.7ch; border-bottom: 2px solid black;">${word[i]}</span>`;
+
+            // Add the space beween letters
+            if (i < word.length - 1) {
+                AnswerResult += " ";
+            }
+        }
+        
+        // Show result on the page
+        AnswerElement.innerHTML = AnswerResult;
 
         // Streaming the wasm file
         var exports;
         WebAssembly.instantiateStreaming(
-            fetch("main.wasm"), {}
+            fetch("main.wasm"), {
+                env: {
+                    run_wasm: run_wasm
+                }
+            }
         ).then(results => exports = results.instance.exports);
 
-        function run_wasm() {
+        function run_wasm(guessedLetter) {
 
             // CCALL FUNCTION
             /*var result = Module.ccall(
@@ -77,7 +105,10 @@
             console.log(result);*/
 
             // STREAMING FUNCTION
-            var testnum = exports.debugTest();
+            const asciiWord = Array.from(word, char => char.charCodeAt(0));
+            const asciiLetter = guessedLetter.charCodeAt(0);
+
+            var testnum = exports.checkAnswer(asciiLetter, asciiWord, word.length);
 
             console.log(testnum);
     
@@ -103,34 +134,10 @@
 
             console.log(".entered-" + guessedLetter.toLowerCase());
             // 5. Run wasm (passing the letter eventually)
-            run_wasm();
+            run_wasm(guessedLetter);
 
             }
         });
-
-        // Loop to cycle through the answer and add underlines to the letters, not the spaces
-        // Default answer for now, change to an array of random answers later
-        const AnswerElement = document.querySelector(".word-answer");
-        const word = "ANSWER";
-        var AnswerResult = "";
-
-        // Evantually use, or maybe somehing else, well see later
-        //const answerArray = ["Jazz", "Telescope", "Rhythm", "Firefly", "Microphone", "Vampire", "Elephant", "Sphinx", "Accordion", "Pixel", "Flamingo", "Compass", "Jackhammer", "Nymph", "Broccoli", "Jukebox", "Quartz", "Kayak", "Globe", "Zephyr", "Subway", "Jigsaw", "Dinosaur", "Topaz", "Fishhook", "Bandwagon", "Volcano", "Oxygen", "Anchor", "Beekeeper", "Queen", "Fixed", "Quarterback", "Glove", "Pineapple", "Cactus", "Wave", "Waltz", "Thumb", "Bagpipes", "Pendulum", "Mollycoddle", "Balloon", "Player", "Quiz", "Shadow", "Turkey"];
-        //const word = answerArray[Math.floor(Math.random() * answerArray.length)];
-
-        for (var i = 0; i < word.length; i++) {
-
-            // Assign styles to the letters
-            AnswerResult += `<span style="display: inline-flex; justify-content: center; width: 1.7ch; border-bottom: 2px solid black;">${word[i]}</span>`;
-
-            // Add the space beween letters
-            if (i < word.length - 1) {
-                AnswerResult += " ";
-            }
-        }
-        
-        // Show result on the page
-        AnswerElement.innerHTML = AnswerResult;
 
     </script>
 
