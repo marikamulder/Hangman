@@ -8,10 +8,12 @@
 
 
 // declare all used functions
-// EMSCRIPTEN_KEEPALIVE -- force all function names to be persistant across compiling
-EMSCRIPTEN_KEEPALIVE char* getAnswer(); // unused
-EMSCRIPTEN_KEEPALIVE char getGuess(); // unused
+// EMSCRIPTEN_KEEPALIVE -- force function name to be persistant across compiling
 EMSCRIPTEN_KEEPALIVE int checkAnswer(char, char[], int); // main function
+
+__attribute__((import_module("env"), import_name("run_wasm")))
+extern void run_wasm(); // js function from index.html
+
 EMSCRIPTEN_KEEPALIVE int answerRevealed(); // unused
 EMSCRIPTEN_KEEPALIVE int noMoreGuesses(); // unused
 EMSCRIPTEN_KEEPALIVE void win(); // unused
@@ -19,7 +21,7 @@ EMSCRIPTEN_KEEPALIVE void lose(); // unused
 
 
 EMSCRIPTEN_KEEPALIVE
-int debugTest(){
+int debugTest(){ 
     return 20;
 }
 
@@ -81,27 +83,7 @@ int main(){
 } 
 */
 
-// TODO -- implement later
-/*
-char* getAnswer(){
-    // get the answer
-    char answer[MAX_LENGTH]; // TODO: grab the answer
 
-    return answer;
-}*/
-
-char getGuess(){
-    // get the guess
-    char guess; // TODO: implement I/O for the site
-
-    int alreadyGuessed = false; //TODO:  check if they already guessed the letter
-
-    if (alreadyGuessed){ // error
-        return 0; // return the null char 
-    }
-
-    return guess;
-}
 
 
 // check guess (and reveal letters if correct)
@@ -109,14 +91,13 @@ int checkAnswer(char guess, char answer[], int answerLength){
 
     int correctGuess = false; // assume false
 
-
     for (int i = 0; i < answerLength; i++){
         if (guess == answer[i]){
-            correctGuess = true; // found in answer
-            // TODO:    call a function to reveal the letter in this for loop 
-            //          instead of returning after the first letter
+            
+            correctGuess = true; // found in answer, so don't increment the hangman
+            //run_wasm(); // external function to reveal part of the answer
+            return i;
 
-            return i; // found in position i
         }
     }
 
@@ -124,8 +105,8 @@ int checkAnswer(char guess, char answer[], int answerLength){
         return -1; // not found
         // incrementHangman() -- GUI for the hangman needs to be implemented beforehand
     }
-    
-    else return 0; // this should never be called
+
+    else return -2; // this should never be called
     // return correctGuess;
 }
 
