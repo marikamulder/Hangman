@@ -12,7 +12,7 @@
     <div class="game-screen">
         <div class="gallows">
             <div class="hanged-manflex">
-                <div class="hanged-man hanged-manhead hanged-manbody hanged-manleft-arm hanged-manright-arm hanged-manleft-leg hanged-manright-leg"></div>
+                <div id="hanged-man" class="hanged-man"></div>
             </div>
             <div class="entered-letters">
                 <div class="entered-a">A</div>
@@ -122,6 +122,41 @@
 
             const revealElement = document.querySelector(".letter-box-" + letterPosition);
             revealElement.style.color = "black";
+        }
+
+        // Reveal hangman if guessed incorrectly
+        function revealHangman() {
+
+            // Get all hangman elements
+            const hangman = document.getElementById("hanged-man");
+            const stages = ['hanged-man', 'hanged-manhead', 'hanged-manbody', 'hanged-manleft-arm', 'hanged-manright-arm', 'hanged-manleft-leg', 'hanged-manright-leg'];
+
+            if (hangman.className === "hanged-man") {
+                hangman.className = stages[1];
+
+                return;
+            } else if (hangman.className === "hanged-manhead") {
+                hangman.className = stages[2];
+
+                return;
+            } else if (hangman.className === "hanged-manbody") {
+                hangman.className = stages[3];
+
+                return;
+            } else if (hangman.className === "hanged-manleft-arm") {
+                hangman.className = stages[4];
+
+                return;
+            } else if (hangman.className === "hanged-manright-arm") {
+                hangman.className = stages[5];
+
+                return;
+            } else if (hangman.className === "hanged-manleft-leg") {
+                hangman.className = stages[6];
+
+                // declare they have failed, reveal word? have popup to try that word again, or try a different word?
+                return;
+            }
         }
 
         // Submit button functions
