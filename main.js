@@ -791,6 +791,11 @@ async function createWasm() {
       }
     };
 
+  function _revealHangman(...args
+  ) {
+  abort('missing function: revealHangman');
+  }
+  _revealHangman.stub = true;
   function _revealLetter(...args
   ) {
   abort('missing function: revealLetter');
@@ -1321,6 +1326,8 @@ function assignWasmExports(wasmExports) {
 }
 
 var wasmImports = {
+  /** @export */
+  revealHangman: _revealHangman,
   /** @export */
   revealLetter: _revealLetter
 };

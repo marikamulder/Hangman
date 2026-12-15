@@ -86,7 +86,8 @@
         WebAssembly.instantiateStreaming(
             fetch("main.wasm"), {
                 env: {
-                    revealLetter: revealLetter
+                    revealLetter: revealLetter,
+                    revealHangman: revealHangman
                 }
             }
         ).then(results => exports = results.instance.exports);
@@ -125,11 +126,12 @@
 
         // Reveal hangman if guessed incorrectly
         function revealHangman() {
-
+            console.log("hanged!");
             // Get all hangman elements
             const hangman = document.getElementById("hanged-man");
             const stages = ['hanged-man', 'hanged-manhead', 'hanged-manbody', 'hanged-manleft-arm', 'hanged-manright-arm', 'hanged-manleft-leg', 'hanged-manright-leg'];
 
+            console.log(hangman.className);
             if (hangman.className === "hanged-man") {
                 hangman.className = stages[1];
 
