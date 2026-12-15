@@ -47,11 +47,108 @@
                 <div>A N S W E R S</div>
             </div>
             <form class="guess-form">
-                <input class="guess-textbox" type="text" id="guess-textbox" maxlength="1" oninput="this.value = this.value.toUpperCase()" name="guess-textbox" placeholder="Enter a letter"><br><br>
+                <input class="guess-textbox" type="text" id="guess-textbox" maxlength="1" oninput="this.value = this.value.replace(/[^a-zA-Z]/g, '').toUpperCase()" name="guess-textbox" placeholder="Enter a letter"><br><br>
                 <input class="guess-submit" type="submit" value="Submit">
             </form>
         </div>
     </div>
     </div>
+
+
+    <script>
+        
+        // Loop to cycle through the answer and add underlines to the letters, not the spaces
+        // Default answer for now, change to an array of random answers later
+        const AnswerElement = document.querySelector(".word-answer");
+        const word = "ANSWER";
+        var AnswerResult = "";
+
+        // Evantually use, or maybe somehing else, well see later
+        //const answerArray = ["JAZZ", "TELESCOPE", "RHYTHM", "FIREFLY", "MICROPHONE", "VAMPIRE", "ELEPHANT", "SPHINX", "ACCORDION", "PIXEL", "FLAMINGO", "COMPASS", "JACKHAMMER", "NYMPH", "BROCCOLI", "JUKEBOX", "QUARTZ", "KAYAK", "GLOBE", "ZEPHYR", "SUBWAY", "JIGSAW", "DINOSAUR", "TOPAZ", "FISHHOOK", "BANDWAGON", "VOLCANO", "OXYGEN", "ANCHOR", "BEEKEEPER", "QUEEN", "FIXED", "QUARTERBACK", "GLOVE", "PINEAPPLE", "CACTUS", "WAVE", "WALTZ", "THUMB", "BAGPIPES", "PENDULUM", "MOLLYCODDLE", "BALLOON", "PLAYER", "QUIZ", "SHADOW", "TURKEY"];
+        //const word = answerArray[Math.floor(Math.random() * answerArray.length)];
+
+        for (var i = 0; i < word.length; i++) {
+
+            // Assign styles to the letters
+            AnswerResult += `<span class="letter-box-${i}" style="display: inline-flex; justify-content: center; width: 1.7ch; border-bottom: 2px solid black;">${word[i]}</span>`;
+
+            // Add the space beween letters
+            if (i < word.length - 1) {
+                AnswerResult += " ";
+            }
+        }
+        
+        // Show result on the page
+        AnswerElement.innerHTML = AnswerResult;
+
+        // Streaming the wasm file
+        var exports;
+        WebAssembly.instantiateStreaming(
+            fetch("main.wasm"), {
+                env: {
+                    revealLetter: revealLetter
+                }
+            }
+        ).then(results => exports = results.instance.exports);
+
+        function wasmCheckAnswer(guessedLetter) {
+
+            // CCALL FUNCTION
+            /*var result = Module.ccall(
+                "debugTest",
+                "number",
+                null,
+                null
+            );
+            console.log(result);*/
+
+            // STREAMING FUNCTION
+            const asciiWord = Array.from(word, char => char.charCodeAt(0));
+            const asciiLetter = guessedLetter.charCodeAt(0);
+
+            const wasmMemory = new Uint8Array(exports.memory.buffer);
+            const wordPtr = 0; 
+            wasmMemory.set(asciiWord, wordPtr);
+
+            var testnum = exports.checkAnswer(asciiLetter, wordPtr, word.length);
+
+            console.log(testnum);
+    
+        }
+
+        // Reveal letter if guessed correctly
+        function revealLetter(letterPosition) {
+
+            const revealElement = document.querySelector(".letter-box-" + letterPosition);
+            revealElement.style.color = "black";
+        }
+
+        // Submit button functions
+        document.querySelector(".guess-form").addEventListener("submit", function(event) {
+            // 1. Stop the browser from reloading the page
+            event.preventDefault();
+
+            // 2. Grab the input element and its value
+            const inputBox = document.getElementById("guess-textbox");
+            const guessedLetter = inputBox.value;
+
+            // 3. if no input do nothing
+            if (guessedLetter == '') {
+                return;
+            } else {
+
+            // 4 Remove letter from possible guesses
+            const letterClass = document.querySelector(".entered-" + guessedLetter.toLowerCase())
+            letterClass.style.color = "transparent";
+
+            console.log(".entered-" + guessedLetter.toLowerCase());
+            // 5. Run wasm (passing the letter eventually)
+            wasmCheckAnswer(guessedLetter);
+
+            }
+        });
+
+    </script>
+
 </body>
 </html>
