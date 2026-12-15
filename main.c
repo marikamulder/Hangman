@@ -10,6 +10,7 @@ EMSCRIPTEN_KEEPALIVE int checkAnswer(char, char[], int); // main function
 // it for some reason doesn't actually seem to fix it 
 //__attribute__((import_module("env"), import_name("revealLetter")))
 extern void revealLetter(int); // js function from index.html
+extern void revealHangman(); // js function from index.html
 
 EMSCRIPTEN_KEEPALIVE int answerRevealed(); // unused
 EMSCRIPTEN_KEEPALIVE int noMoreGuesses(); // unused
@@ -103,8 +104,8 @@ int checkAnswer(char guess, char answer[], int answerLength){
     if (correctGuess == false){ // not found in answer
         //return answer[0]; // debug- what is it internally treating guess as? 
 
+        revealHangman();
         return -1; // not found
-        // incrementHangman() -- GUI for the hangman needs to be implemented beforehand
     }
 
     else return -2; // this should never be called
