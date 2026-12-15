@@ -1,10 +1,5 @@
 // all necessary includes
-#include <emscripten.h> // 
-
-
-// defines:
-#define MAX_LENGTH 100 // as of yet does not allow for 100+ letter words
-#define MAX_LETTERS 26 // max size prevGuesses can be (assumes english)
+#include <emscripten.h>
 
 
 // declare all used functions
@@ -28,6 +23,9 @@ int debugTest(){
 }
 
 
+// defines:
+#define MAX_LENGTH 100 // as of yet does not allow for 100+ letter words
+#define MAX_LETTERS 26 // max size prevGuesses can be (assumes english)
 
 // main
 // back to "this isn't currently used"
@@ -82,7 +80,7 @@ int main(){
     }
 
     return 0;
-} 
+}
 */
 
 
