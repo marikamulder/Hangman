@@ -791,6 +791,11 @@ async function createWasm() {
       }
     };
 
+  function _revealLetter(...args
+  ) {
+  abort('missing function: revealLetter');
+  }
+  _revealLetter.stub = true;
 // End JS library code
 
 // include: postlibrary.js
@@ -1316,7 +1321,8 @@ function assignWasmExports(wasmExports) {
 }
 
 var wasmImports = {
-  
+  /** @export */
+  revealLetter: _revealLetter
 };
 
 

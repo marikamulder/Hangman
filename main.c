@@ -11,8 +11,10 @@
 // EMSCRIPTEN_KEEPALIVE -- force function name to be persistant across compiling
 EMSCRIPTEN_KEEPALIVE int checkAnswer(char, char[], int); // main function
 
-__attribute__((import_module("env"), import_name("run_wasm")))
-extern void run_wasm(); // js function from index.html
+//__attribute__((...)) is SUPPOSED to fix "undefined symbol" errors
+// it for some reason doesn't actually seem to fix it 
+//__attribute__((import_module("env"), import_name("revealLetter")))
+extern void revealLetter(int); // js function from index.html
 
 EMSCRIPTEN_KEEPALIVE int answerRevealed(); // unused
 EMSCRIPTEN_KEEPALIVE int noMoreGuesses(); // unused
@@ -95,13 +97,14 @@ int checkAnswer(char guess, char answer[], int answerLength){
         if (guess == answer[i]){
             
             correctGuess = true; // found in answer, so don't increment the hangman
-            //run_wasm(); // external function to reveal part of the answer
-            return i;
+            revealLetter(i); // external function to reveal part of the answer
 
         }
     }
 
     if (correctGuess == false){ // not found in answer
+        //return answer[0]; // debug- what is it internally treating guess as? 
+
         return -1; // not found
         // incrementHangman() -- GUI for the hangman needs to be implemented beforehand
     }

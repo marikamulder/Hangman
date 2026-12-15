@@ -87,7 +87,7 @@
         WebAssembly.instantiateStreaming(
             fetch("main.wasm"), {
                 env: {
-                    wasmCheckAnswer: wasmCheckAnswer
+                    revealLetter: revealLetter
                 }
             }
         ).then(results => exports = results.instance.exports);
