@@ -37,7 +37,7 @@ body {
     border-radius: 15px;
 }
 
-.hanged-manflex {
+#hanged-manflex {
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -47,7 +47,7 @@ body {
     height: 100%;
 }
 
-#hanged-man {
+.hanged-man {
     width: 70%;
     height: 70%;
     background-repeat: no-repeat;

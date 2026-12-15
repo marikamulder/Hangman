@@ -169,15 +169,22 @@
 
             // 3. if no input do nothing
             if (guessedLetter == '') {
+                // popup saying you need to enter a guess?
                 return;
             } else {
 
-            // 4 Remove letter from possible guesses
+            // 4 Remove letter from possible guesses, if already entered do nothing
             const letterClass = document.querySelector(".entered-" + guessedLetter.toLowerCase())
+                if (letterClass.style.color === "transparent") {
+                    // popup saying already enterered?
+                    return;
+                }
             letterClass.style.color = "transparent";
 
             console.log(".entered-" + guessedLetter.toLowerCase());
-            // 5. Run wasm (passing the letter eventually)
+            
+            // 5. Clear input?, and Run wasm
+            inputBox.value = '';
             wasmCheckAnswer(guessedLetter);
 
             }
