@@ -60,6 +60,12 @@
   <button id="failedBtn">Try Again?</button>
 </dialog>
 
+<dialog id="winnerModal">
+  <p>You have won!</p>
+  <p id="winnerAnswer"></p>
+  <button id="winnerBtn">Try Again?</button>
+</dialog>
+
     <script>
         
         // Get the Answer page elements
@@ -126,6 +132,54 @@
 
             const revealElement = document.querySelector(".letter-box-" + letterPosition);
             revealElement.style.color = "black";
+
+            // Check if they have guessed all the letters
+            const allLetters = document.querySelectorAll('[class^="letter-box-"]');
+            const hasWon = Array.from(allLetters).every(letter => letter.style.color === 'black');
+
+            if (hasWon && allLetters.length > 0) {
+                // THEY HAVE WON!
+
+                // Get the model popup, and display the failed word
+                const displayElement = document.getElementById("winnerAnswer");
+                displayElement.textContent = "The word was: " + word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+
+                const modal = document.getElementById("winnerModal");
+                modal.showModal();
+
+                // Reset everything
+                document.getElementById("winnerBtn").onclick = () => {
+                    // Reset the word to be guessed
+                    word = answerArray[Math.floor(Math.random() * answerArray.length)];
+                    AnswerResult = "";
+
+                    // Loop to cycle through the answer and add underlines to the letters, not the spaces
+                    for (var i = 0; i < word.length; i++) {
+
+                        // Assign styles to the letters
+                        AnswerResult += `<span class="letter-box-${i}" style="display: inline-flex; justify-content: center; width: 1.7ch; border-bottom: 2px solid black;">${word[i]}</span>`;
+
+                        // Add the space beween letters
+                        if (i < word.length - 1) {
+                            AnswerResult += " ";
+                        }
+                    }
+                    
+                    // Show result on the page
+                    AnswerElement.innerHTML = AnswerResult;
+
+                    // Get all hangman elements
+                    const hangman = document.getElementById("hanged-man");
+                    const stages = ['hanged-man', 'hanged-manhead', 'hanged-manbody', 'hanged-manleft-arm', 'hanged-manright-arm', 'hanged-manleft-leg', 'hanged-manright-leg'];
+
+                    // Clear the hanged man, reset the hidden letters, and close the popup
+                    hangman.className = stages[0];
+                    document.querySelectorAll('[class^="entered-"]').forEach((letter) => { letter.style.color = ""; });
+                    modal.close(); 
+                };
+
+                return;
+            }
         }
 
         // Reveal hangman if guessed incorrectly
