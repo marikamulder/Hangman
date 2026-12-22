@@ -122,8 +122,6 @@
             wasmMemory.set(asciiWord, wordPtr);
 
             var testnum = exports.checkAnswer(asciiLetter, wordPtr, word.length);
-
-            console.log(testnum);
     
         }
 
@@ -140,7 +138,7 @@
             if (hasWon && allLetters.length > 0) {
                 // THEY HAVE WON!
 
-                // Get the model popup, and display the failed word
+                // Get the model popup, and display the guessed word
                 const displayElement = document.getElementById("winnerAnswer");
                 displayElement.textContent = "The word was: " + word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
 
@@ -255,30 +253,28 @@
 
         // Submit button functions
         document.querySelector(".guess-form").addEventListener("submit", function(event) {
-            // 1. Stop the browser from reloading the page
+            // Stop the browser from reloading the page
             event.preventDefault();
 
-            // 2. Grab the input element and its value
+            // Grab the input element and its value
             const inputBox = document.getElementById("guess-textbox");
             const guessedLetter = inputBox.value;
 
-            // 3. if no input do nothing
+            // If no input do nothing
             if (guessedLetter == '') {
                 // popup saying you need to enter a guess?
                 return;
             } else {
 
-            // 4 Remove letter from possible guesses, if already entered do nothing
+            // Remove letter from possible guesses, if already entered do nothing
             const letterClass = document.querySelector(".entered-" + guessedLetter.toLowerCase())
                 if (letterClass.style.color === "transparent") {
                     // popup saying already enterered?
                     return;
                 }
             letterClass.style.color = "transparent";
-
-            console.log(".entered-" + guessedLetter.toLowerCase());
             
-            // 5. Clear input?, and Run wasm
+            // Clear input, and Run wasm
             inputBox.value = '';
             wasmCheckAnswer(guessedLetter);
 
