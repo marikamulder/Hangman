@@ -1,90 +1,12 @@
 // all necessary includes
 #include <emscripten.h>
 
-
 // declare all used functions
 // EMSCRIPTEN_KEEPALIVE -- force function name to be persistant across compiling
 EMSCRIPTEN_KEEPALIVE int checkAnswer(char, char[], int); // main function
 
-//__attribute__((...)) is SUPPOSED to fix "undefined symbol" errors
-// it for some reason doesn't actually seem to fix it 
-//__attribute__((import_module("env"), import_name("revealLetter")))
 extern void revealLetter(int); // js function from index.html
 extern void revealHangman(); // js function from index.html
-
-EMSCRIPTEN_KEEPALIVE int answerRevealed(); // unused
-EMSCRIPTEN_KEEPALIVE int noMoreGuesses(); // unused
-EMSCRIPTEN_KEEPALIVE void win(); // unused
-EMSCRIPTEN_KEEPALIVE void lose(); // unused
-
-
-EMSCRIPTEN_KEEPALIVE
-int debugTest(){ 
-    return 20;
-}
-
-
-// defines:
-#define MAX_LENGTH 100 // as of yet does not allow for 100+ letter words
-#define MAX_LETTERS 26 // max size prevGuesses can be (assumes english)
-
-// main
-// back to "this isn't currently used"
-/* 
-int main(){
-
-    int playing = true;
-
-    // get answer
-    //char* answer = getAnswer(); // TODO -- implement getAnswer
-    char answer[] = "answer";
-
-    char prevGuesses[MAX_LETTERS];
-
-    int answerLength = 0; // if 0, error case
-
-    // dynamically check the length of the string
-    for (int i = 0; i < MAX_LENGTH; i++){
-        if (answer[i] == '\0'){ // end of string
-            answerLength = i;
-            break;
-        }
-    }
-
-    while (playing == true){
-        playing = false; // figure out how to not continually loop while still looking for guesses later
-
-        // get input
-        char guess = getGuess();
-        if (guess == '\0'){ 
-            // error, try again
-            continue;
-        }
-
-
-        // check guess against answer
-        checkAnswer(guess, answer, answerLength);
-        /* IF guess IN answer, reveal letters
-         * ELSE, increment body hanged
-         * FINALLY, cross out/list guessed letters
-         /
-
-        // if all letters in answer revealed, player wins
-        if (answerRevealed()){
-            win();
-            playing = false;
-        } else if (noMoreGuesses()){ // if out of guesses, player loses
-            lose();
-            playing = false;
-        }
-        // otherwise, continue playing
-    }
-
-    return 0;
-}
-*/
-
-
 
 
 // check guess (and reveal letters if correct)
@@ -97,45 +19,14 @@ int checkAnswer(char guess, char answer[], int answerLength){
             
             correctGuess = true; // found in answer, so don't increment the hangman
             revealLetter(i); // external function to reveal part of the answer
-
         }
     }
 
     if (correctGuess == false){ // not found in answer
-        //return answer[0]; // debug- what is it internally treating guess as? 
 
-        revealHangman();
-        return -1; // not found
+        revealHangman(); // external function to increment the hangman
+        return 0; // not found
     }
 
-    else return -2; // this should never be called
-    // return correctGuess;
-}
-
-int answerRevealed(){
-    // check if the answer is fully revealed
-    int fullyRevealed;
-    if (fullyRevealed){
-        // player found all letters, the answer is fully revealed
-        return true;
-    } else return false; // answer not yet revealed
-}
-
-int noMoreGuesses(){
-    // get the number of guesses
-    int guesses;
-    if (guesses == 0){
-        // no more guesses, player lost
-        return true; 
-    } else return false;
-}
-
-void win(){
-    // player won!
-    return;
-}
-
-void lose(){
-    // player lost!
-    return;
+    else return 1; // found in answer
 }

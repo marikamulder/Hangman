@@ -1269,12 +1269,7 @@ function checkIncomingModuleAPI() {
 }
 
 // Imports from the Wasm binary.
-var _debugTest = Module['_debugTest'] = makeInvalidEarlyAccess('_debugTest');
 var _checkAnswer = Module['_checkAnswer'] = makeInvalidEarlyAccess('_checkAnswer');
-var _answerRevealed = Module['_answerRevealed'] = makeInvalidEarlyAccess('_answerRevealed');
-var _noMoreGuesses = Module['_noMoreGuesses'] = makeInvalidEarlyAccess('_noMoreGuesses');
-var _win = Module['_win'] = makeInvalidEarlyAccess('_win');
-var _lose = Module['_lose'] = makeInvalidEarlyAccess('_lose');
 var _fflush = makeInvalidEarlyAccess('_fflush');
 var _setThrew = makeInvalidEarlyAccess('_setThrew');
 var _emscripten_stack_init = makeInvalidEarlyAccess('_emscripten_stack_init');
@@ -1289,12 +1284,7 @@ var __indirect_function_table = makeInvalidEarlyAccess('__indirect_function_tabl
 var wasmMemory = makeInvalidEarlyAccess('wasmMemory');
 
 function assignWasmExports(wasmExports) {
-  assert(typeof wasmExports['debugTest'] !== 'undefined', 'missing Wasm export: debugTest');
   assert(typeof wasmExports['checkAnswer'] !== 'undefined', 'missing Wasm export: checkAnswer');
-  assert(typeof wasmExports['answerRevealed'] !== 'undefined', 'missing Wasm export: answerRevealed');
-  assert(typeof wasmExports['noMoreGuesses'] !== 'undefined', 'missing Wasm export: noMoreGuesses');
-  assert(typeof wasmExports['win'] !== 'undefined', 'missing Wasm export: win');
-  assert(typeof wasmExports['lose'] !== 'undefined', 'missing Wasm export: lose');
   assert(typeof wasmExports['fflush'] !== 'undefined', 'missing Wasm export: fflush');
   assert(typeof wasmExports['setThrew'] !== 'undefined', 'missing Wasm export: setThrew');
   assert(typeof wasmExports['emscripten_stack_init'] !== 'undefined', 'missing Wasm export: emscripten_stack_init');
@@ -1306,12 +1296,7 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['emscripten_stack_get_current'] !== 'undefined', 'missing Wasm export: emscripten_stack_get_current');
   assert(typeof wasmExports['memory'] !== 'undefined', 'missing Wasm export: memory');
   assert(typeof wasmExports['__indirect_function_table'] !== 'undefined', 'missing Wasm export: __indirect_function_table');
-  _debugTest = Module['_debugTest'] = createExportWrapper('debugTest', wasmExports['debugTest'], 0);
   _checkAnswer = Module['_checkAnswer'] = createExportWrapper('checkAnswer', wasmExports['checkAnswer'], 3);
-  _answerRevealed = Module['_answerRevealed'] = createExportWrapper('answerRevealed', wasmExports['answerRevealed'], 0);
-  _noMoreGuesses = Module['_noMoreGuesses'] = createExportWrapper('noMoreGuesses', wasmExports['noMoreGuesses'], 0);
-  _win = Module['_win'] = createExportWrapper('win', wasmExports['win'], 0);
-  _lose = Module['_lose'] = createExportWrapper('lose', wasmExports['lose'], 0);
   _fflush = createExportWrapper('fflush', wasmExports['fflush'], 1);
   _setThrew = createExportWrapper('setThrew', wasmExports['setThrew'], 2);
   _emscripten_stack_init = wasmExports['emscripten_stack_init'];
